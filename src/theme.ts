@@ -1,6 +1,6 @@
 /**
  * Light/dark theme. The theme is the `data-theme` attribute on <html>; styles.css swaps the
- * colour tokens on it. An inline script in index.html sets it before first paint, using the
+ * colour tokens on it. public/theme-init.js (loaded from index.html) sets it before first paint, using the
  * same storage key and fallback as below, so keep the two in sync.
  *
  * The visitor's preference is 'system' (the default: follow the OS setting, live), 'light' or
