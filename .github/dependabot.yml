@@ -1,0 +1,22 @@
+# Dependabot: weekly dependency update pull requests.
+# Security updates (Dependabot alerts) are separate and arrive as soon as an advisory is published,
+# once "Dependabot security updates" is turned on in the repo's Settings → Code security.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # One PR a week for minor and patch bumps; major versions still get their own PR to review
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
