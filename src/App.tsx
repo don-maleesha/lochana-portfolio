@@ -26,6 +26,8 @@ export default function App() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:slug" element={<CaseStudy />} />
         <Route path="/experience" element={<Experience />} />
+        {/* Writing moved into the About page; old links land on that section */}
+        <Route path="/writing" element={<Navigate to="/about#writing" replace />} />
         <Route path="/contact" element={<Contact />} />
         {/* The accessibility page was removed; old links go home */}
         <Route path="/accessibility" element={<Navigate to="/" replace />} />

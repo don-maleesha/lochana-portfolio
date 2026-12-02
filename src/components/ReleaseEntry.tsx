@@ -1,4 +1,4 @@
-import type { Release } from '../data/experience'
+import type { Release, ReleaseProject } from '../data/experience'
 import { experiencePage as page } from '../data/experience'
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
@@ -45,19 +45,7 @@ export default function ReleaseEntry({ release }: { release: Release }) {
               <ul className="tl-projects">
                 {release.projects.map((p) => (
                   <li key={p.name} className="tl-project">
-                    <h4 className="tl-project-name">
-                      {p.name} <span className="tl-project-context">— {p.context}</span>
-                    </h4>
-                    <ul className="content-list tl-bullets">
-                      {p.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                    {p.deps.length > 0 && (
-                      <p className="tl-deps">
-                        {page.depsLabel} {p.deps.join(' · ')}
-                      </p>
-                    )}
+                    <ProjectEntry project={p} />
                   </li>
                 ))}
               </ul>
@@ -66,5 +54,23 @@ export default function ReleaseEntry({ release }: { release: Release }) {
         </div>
       </article>
     </li>
+  )
+}
+
+/** Name (— context), description and bullets */
+function ProjectEntry({ project: p }: { project: ReleaseProject }) {
+  return (
+    <>
+      <h4 className="tl-project-name">
+        {p.name}
+        {p.context && <span className="tl-project-context"> — {p.context}</span>}
+      </h4>
+      {p.description && <p className="tl-project-desc">{p.description}</p>}
+      <ul className="content-list tl-bullets">
+        {p.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+    </>
   )
 }

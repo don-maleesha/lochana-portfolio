@@ -34,7 +34,6 @@ export type DiagramNode = {
 }
 export type DiagramColumn = { label: string; nodes: DiagramNode[] }
 export type ProjectDiagram = { columns: DiagramColumn[]; edges: [from: string, to: string][] }
-export type ExternalLink = { label: string; href: `https://${string}` }
 
 export type StackGroup = { label: string; items: string[] }
 export type Screen = { src: string; alt: string; caption?: string }
@@ -90,8 +89,8 @@ export const projectsPage = {
     challenges: 'Challenges',
     learnings: 'What I learned',
   },
-  experience: { text: 'Looking for production work?', label: '→ view experience', to: '/experience' },
-  github: { label: 'More on GitHub →', href: 'https://github.com/don-maleesha' } as ExternalLink,
+  /** Inline link above the page navigation; opens in a new tab */
+  github: { label: 'More on GitHub', href: 'https://github.com/don-maleesha' as `https://${string}` },
 }
 
 export const projects: ProjectEntry[] = [

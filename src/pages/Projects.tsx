@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
 import Shell from '../components/Shell'
+import PageFlowNav from '../components/PageFlowNav'
 import ProjectCard from '../components/ProjectCard'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { profile } from '../data/profile'
@@ -49,14 +49,14 @@ export default function Projects() {
           </section>
         )}
 
-        <div className="stack" style={{ gap: 8 }}>
-          <p className="muted">
-            {page.experience.text} <Link to={page.experience.to}>{page.experience.label}</Link>
-          </p>
-          <div className="cta-row">
-            <a href={page.github.href}>{page.github.label}</a>
-          </div>
-        </div>
+        <p className="muted">
+          <a href={page.github.href} target="_blank" rel="noopener noreferrer">
+            {page.github.label} <span aria-hidden="true">↗</span>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </p>
+
+        <PageFlowNav current="/projects" />
       </div>
     </Shell>
   )

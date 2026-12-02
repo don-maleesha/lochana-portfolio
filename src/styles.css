@@ -17,6 +17,7 @@
   --edge: #5E6584; /* 3.4:1 on --bg for map edges and arrowheads */
   --error: #F87171; /* 6.2:1+ on --bg, --surface and --panel */
   --warn: #F5B544; /* amber for 422 responses; 9.4:1+ on --panel */
+  --btn-border: var(--ink); /* outline buttons */
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --maxw: 1312px;
@@ -42,6 +43,7 @@
   --edge: #71717A; /* map arrows and connectors, 4.4:1+ */
   --error: #B91C1C; /* 5.9:1+ */
   --warn: #92400E; /* 6.4:1+ */
+  --btn-border: #D4D4D8; /* outline buttons; their labels identify them */
 }
 
 *,
@@ -103,23 +105,19 @@ p {
 /* Standalone text links: at least 24px tall (WCAG 2.5.8), no underline;
    colour shifts to the accent on hover/focus alongside the focus ring */
 .topbar a,
-.page-nav a,
-.cta-row a {
+.page-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
 }
 .topbar a:not(.wordmark),
-.page-nav a,
-.cta-row a {
+.page-nav a {
   color: var(--ink-2);
 }
 .topbar a:hover,
 .topbar a:focus-visible,
 .page-nav a:hover,
-.page-nav a:focus-visible,
-.cta-row a:hover,
-.cta-row a:focus-visible {
+.page-nav a:focus-visible {
   color: var(--accent);
 }
 /* Page-specific header content on the left, the theme toggle pinned to the right */
@@ -898,9 +896,11 @@ ul.chips {
     top: 2rem;
     align-self: start;
   }
-}
-.at-a-glance .quick-facts-row {
-  grid-template-columns: 72px minmax(0, 1fr);
+  /* The 300px sidebar is too narrow for a label column: stack each label above its value */
+  .at-a-glance .quick-facts-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
 }
 .at-a-glance-cv {
   justify-content: center;
@@ -1070,11 +1070,13 @@ ul.chips {
   font-size: 15px;
   line-height: 1.6;
 }
-.tl-deps {
-  font-size: 12px;
-  line-height: 18px;
-  letter-spacing: 0.02em;
-  color: var(--ink-3);
+/* One-line description under a project name */
+.tl-project-desc {
+  max-width: 70ch;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
 }
 /* Narrow screens: rail on the left edge, version tag above the title */
 @media (max-width: 639px) {
@@ -1120,6 +1122,74 @@ ul.chips {
 .intro-line {
   display: block;
 }
+/* Recent writing: a light footnote under Bio and Skills, not a feature (no card) */
+.recent-writing {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 860px);
+}
+.recent-writing h2.eyebrow {
+  font-weight: 400;
+}
+.recent-writing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recent-writing-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+.recent-writing-list a {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.recent-writing-list time {
+  font: 12px/16px var(--mono);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.recent-writing-excerpt {
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.recent-writing-all {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 24px;
+  font: 13px/16px var(--mono);
+  color: var(--ink-3);
+}
+.recent-writing-list a:hover,
+.recent-writing-list a:focus-visible,
+.recent-writing-all:hover,
+.recent-writing-all:focus-visible {
+  color: var(--accent);
+}
+/* Narrow screens: date under the title */
+@media (max-width: 479px) {
+  .recent-writing-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .bio-text {
   display: flex;
   flex-direction: column;
@@ -1156,11 +1226,6 @@ ul.chips {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-}
 .chip {
   padding: 4px 12px;
   border: 1.5px solid var(--ink);
@@ -1174,7 +1239,7 @@ ul.chips {
   font-family: inherit;
   font-size: 14px;
   border-radius: 8px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--btn-border);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -1183,6 +1248,100 @@ ul.chips {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
+}
+
+/* ---------- Page flow (PageFlowNav component) ----------
+   Previous/next node cards styled like the home map's service nodes, at opposite ends of a
+   footer row under a thin divider. 16px margin + the page's 32px stack gap = 48px above the rule. */
+.flow-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.flow-card {
+  flex: none;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 12px 24px;
+  font-family: var(--mono);
+  text-align: center;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+/* The way forward is emphasised at rest; a lone next card still sits on the right */
+.flow-card.next {
+  margin-left: auto;
+  border-color: var(--accent);
+}
+/* Hover and keyboard focus: the border brightens to the accent and the arrow nudges; nothing else */
+.flow-card:hover,
+.flow-card:focus-visible {
+  border-color: var(--accent);
+}
+.flow-card:focus-visible {
+  outline-offset: 2px;
+}
+.flow-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.flow-card-caption {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-3);
+}
+.flow-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.flow-card.next:hover .flow-arrow,
+.flow-card.next:focus-visible .flow-arrow {
+  transform: translateX(3px);
+}
+.flow-card.prev:hover .flow-arrow,
+.flow-card.prev:focus-visible .flow-arrow {
+  transform: translateX(-3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-card.next:hover .flow-arrow,
+  .flow-card.next:focus-visible .flow-arrow,
+  .flow-card.prev:hover .flow-arrow,
+  .flow-card.prev:focus-visible .flow-arrow {
+    transform: none;
+  }
+}
+/* Narrow screens: full-width cards stacked, previous on top, next below */
+@media (max-width: 479px) {
+  .flow-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .flow-card {
+    width: auto;
+    min-height: 64px;
+  }
+  .flow-card.next {
+    margin-left: 0;
+  }
 }
 .placeholder {
   display: flex;
@@ -1413,7 +1572,8 @@ pre.json {
    :where() keeps these at the specificity of the base rules, so every hover, focus,
    active and selected state above still wins with the accent colour. */
 :where(:root[data-theme='light']) .card,
-:where(:root[data-theme='light']) .map-mobile a {
+:where(:root[data-theme='light']) .map-mobile a,
+:where(:root[data-theme='light']) .flow-card {
   border-width: 1px;
   border-color: #D4D4D8;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
@@ -1449,7 +1609,6 @@ pre.json {
    turns the border accent. Primary buttons keep their accent fill and border. */
 :where(:root[data-theme='light']) .btn {
   border-width: 1px;
-  border-color: #D4D4D8;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 }
 :where(:root[data-theme='light']) .btn.primary {

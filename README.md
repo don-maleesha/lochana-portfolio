@@ -49,7 +49,8 @@ doesn't exist fails `npm run build`.
 | Experience page (work with project changelogs, and education, as a release timeline) | `src/data/experience.ts` |
 | Search and social preview text (meta description, `og:*`) | `index.html` — keep in sync with the home headline |
 | Contact page copy, response messages and endpoint links (GitHub, LinkedIn, email) | `src/data/contact.ts` |
-| Colours for the dark and light themes | `src/styles.css`: the `:root` tokens (dark) and `:root[data-theme='light']`. The header switch offers System (the default: follows the OS, live), Light and Dark; a Light or Dark choice is saved and pins the theme; logic in `src/theme.ts`, mirrored by the inline script in `index.html` |
+| "Recent writing" on the About page (heading, how many posts, Medium profile link) | `src/data/writing.ts` |
+| Colours for the dark and light themes | `src/styles.css`: the `:root` tokens (dark) and `:root[data-theme='light']`. The header switch offers System (the default: follows the OS, live), Light and Dark; a Light or Dark choice is saved and pins the theme; logic in `src/theme.ts`, mirrored by `public/theme-init.js`, which `index.html` loads before first paint |
 
 The contact form sends through [Web3Forms](https://web3forms.com); see
 [Environment variables](#environment-variables) for its key.
@@ -74,6 +75,24 @@ Pushing to `main` redeploys the site on Vercel. Run `npm run lint` and
 
 Without a key (or with the `PASTE_KEY_HERE` placeholder) the form sends nothing,
 shows its 500 state, and in development logs a warning in the browser console.
+
+## Medium articles (Recent writing on /about)
+
+`api/articles.ts` is a Vercel function at `/api/articles`. It fetches the Medium RSS
+feed on the server (8 s timeout), converts each post to plain text (no HTML reaches
+the browser) and returns JSON, cached at the edge for 6 hours
+(`s-maxage=21600, stale-while-revalidate=86400`). If the feed fails it returns
+`502 { error }`, and the About page simply leaves the section out. The old
+`/writing` route redirects to `/about#writing`.
+
+The browser only calls this same-origin endpoint, so the CSP keeps
+`connect-src 'self'` (plus Web3Forms). Thumbnails load from Medium's image CDN
+under `img-src https:`.
+
+Locally, `npm run dev` and `npm run preview` serve the same function at
+`/api/articles` (a small plugin in `vite.config.ts`), so `vercel dev` isn't
+needed. The function is type-checked by `tsconfig.api.json` as part of
+`npm run build`.
 
 # React + TypeScript + Vite
 

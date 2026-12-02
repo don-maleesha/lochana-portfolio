@@ -21,7 +21,7 @@ export const contactPage = {
   intro: 'The contact form is an API console. Fill the body, send, read the response.',
   endpoint: 'https://api.web3forms.com/submit',
   subject: (name: string) => `Portfolio contact from ${name}`,
-  placeholders: { name: 'Kasun Perera', email: 'you@example.com', message: 'What would you like to build or discuss?' },
+  placeholders: { name: 'Your name', email: 'you@example.com', message: 'What would you like to build or discuss?' },
   messageMin: 10,
   previewMax: 60,
   buttons: { idle: 'Send request', sending: 'Sending…' },

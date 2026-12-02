@@ -5,6 +5,7 @@ import RequestPreview from '../components/RequestPreview'
 import ResponseStatus from '../components/ResponseStatus'
 import type { ResponseState } from '../components/ResponseStatus'
 import EndpointCard from '../components/EndpointCard'
+import PageFlowNav from '../components/PageFlowNav'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { profile } from '../data/profile'
 import { contactPage as page } from '../data/contact'
@@ -186,6 +187,9 @@ export default function Contact() {
             </ul>
           </section>
         </div>
+
+        {/* Last page in the order: only the "← Experience" card */}
+        <PageFlowNav current="/contact" />
       </div>
     </Shell>
   )

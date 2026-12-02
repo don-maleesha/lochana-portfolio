@@ -1,6 +1,7 @@
 import Shell from '../components/Shell'
 import ReleaseEntry from '../components/ReleaseEntry'
 import AtAGlance from '../components/AtAGlance'
+import PageFlowNav from '../components/PageFlowNav'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { profile } from '../data/profile'
 import { experiencePage as page, releases } from '../data/experience'
@@ -42,6 +43,8 @@ export default function Experience() {
             })}
           </div>
         </div>
+
+        <PageFlowNav current="/experience" />
       </div>
     </Shell>
   )

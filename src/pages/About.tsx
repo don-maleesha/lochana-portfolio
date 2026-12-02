@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
 import Shell from '../components/Shell'
+import PageFlowNav from '../components/PageFlowNav'
+import RecentWriting from '../components/RecentWriting'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { profile } from '../data/profile'
 
@@ -56,13 +57,10 @@ export default function About() {
           </section>
         </div>
 
-        <div className="cta-row about-narrow">
-          {about.links.map((link) => (
-            <Link key={link.to} to={link.to}>
-              {link.label}
-            </Link>
-          ))}
-        </div>
+        {/* Hidden while loading and when the feed fails or is empty */}
+        <RecentWriting />
+
+        <PageFlowNav current="/about" />
       </div>
     </Shell>
   )

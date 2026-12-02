@@ -9,9 +9,8 @@
  *   eyebrow, title, intro   Small label, <h1> and the lines under it (each string on its own line).
  *   bioHeading, bio         Bio card heading; each string is one paragraph.
  *   skillsHeading, skills   Skills card heading; one row per category, chips in the given order.
- *   links                   Closing links under Skills; `to` must be one of the site's routes.
- * glance      "At a glance" panel on /experience: location, domain, stack and the CV button.
- *             Status comes from availability.ts; role, company and the shipped count come from
+ * glance      "At a glance" panel on /experience: location, focus, stack and the CV button.
+ *             Status comes from availability.ts; role, company and the contributed-to count come from
  *             the current release in experience.ts, so none of them is written twice.
  *             The CV button only appears when public/cv.pdf exists at build time.
  */
@@ -20,7 +19,6 @@
 export type SitePath = '/' | '/about' | '/projects' | '/experience' | '/contact'
 
 export type SkillCategory = { name: string; items: string[] }
-export type ContentLink = { label: string; to: SitePath }
 
 export type AboutContent = {
   eyebrow: string
@@ -30,14 +28,13 @@ export type AboutContent = {
   bio: string[]
   skillsHeading: string
   skills: SkillCategory[]
-  links: ContentLink[]
 }
 
 export type GlanceContent = {
   heading: string
-  labels: { status: string; role: string; company: string; location: string; domain: string; shipped: string; stack: string }
+  labels: { status: string; role: string; company: string; location: string; focus: string; contributed: string; stack: string }
   location: string
-  domain: string
+  focus: string
   stack: string[]
   cv: { href: string; label: string }
 }
@@ -72,16 +69,12 @@ export const profile: Profile = {
       { name: 'Databases', items: ['MySQL', 'PostgreSQL', 'MongoDB'] },
       { name: 'Tools', items: ['Git', 'Postman', 'Figma', 'Jira', 'Linux'] },
     ],
-    links: [
-      { label: 'View projects →', to: '/projects' },
-      { label: 'Get in touch →', to: '/contact' },
-    ],
   },
   glance: {
     heading: 'at a glance',
-    labels: { status: 'status', role: 'role', company: 'company', location: 'location', domain: 'domain', shipped: 'shipped', stack: 'stack' },
+    labels: { status: 'status', role: 'role', company: 'company', location: 'location', focus: 'focus', contributed: 'contributed to', stack: 'stack' },
     location: 'Sri Lanka',
-    domain: 'Government agriculture systems',
+    focus: 'Full-stack web systems · APIs · data-heavy apps',
     stack: ['Java', 'Spring Boot', 'React', 'MUI'],
     cv: { href: '/cv.pdf', label: 'Download CV' },
   },
