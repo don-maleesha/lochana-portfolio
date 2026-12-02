@@ -1,5 +1,6 @@
 import Shell from '../components/Shell'
 import PageFlowNav from '../components/PageFlowNav'
+import RecentWriting from '../components/RecentWriting'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { profile } from '../data/profile'
 
@@ -55,6 +56,9 @@ export default function About() {
             </div>
           </section>
         </div>
+
+        {/* Hidden while loading and when the feed fails or is empty */}
+        <RecentWriting />
 
         <PageFlowNav current="/about" />
       </div>

@@ -1122,6 +1122,74 @@ ul.chips {
 .intro-line {
   display: block;
 }
+/* Recent writing: a light footnote under Bio and Skills, not a feature (no card) */
+.recent-writing {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 860px);
+}
+.recent-writing h2.eyebrow {
+  font-weight: 400;
+}
+.recent-writing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recent-writing-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+.recent-writing-list a {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.recent-writing-list time {
+  font: 12px/16px var(--mono);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.recent-writing-excerpt {
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.recent-writing-all {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 24px;
+  font: 13px/16px var(--mono);
+  color: var(--ink-3);
+}
+.recent-writing-list a:hover,
+.recent-writing-list a:focus-visible,
+.recent-writing-all:hover,
+.recent-writing-all:focus-visible {
+  color: var(--accent);
+}
+/* Narrow screens: date under the title */
+@media (max-width: 479px) {
+  .recent-writing-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .bio-text {
   display: flex;
   flex-direction: column;
