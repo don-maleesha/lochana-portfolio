@@ -9,7 +9,6 @@
  *   eyebrow, title, intro   Small label, <h1> and the lines under it (each string on its own line).
  *   bioHeading, bio         Bio card heading; each string is one paragraph.
  *   skillsHeading, skills   Skills card heading; one row per category, chips in the given order.
- *   links                   Closing links under Skills; `to` must be one of the site's routes.
  * glance      "At a glance" panel on /experience: location, domain, stack and the CV button.
  *             Status comes from availability.ts; role, company and the shipped count come from
  *             the current release in experience.ts, so none of them is written twice.
@@ -20,7 +19,6 @@
 export type SitePath = '/' | '/about' | '/projects' | '/experience' | '/contact'
 
 export type SkillCategory = { name: string; items: string[] }
-export type ContentLink = { label: string; to: SitePath }
 
 export type AboutContent = {
   eyebrow: string
@@ -30,7 +28,6 @@ export type AboutContent = {
   bio: string[]
   skillsHeading: string
   skills: SkillCategory[]
-  links: ContentLink[]
 }
 
 export type GlanceContent = {
@@ -71,10 +68,6 @@ export const profile: Profile = {
       { name: 'Backend', items: ['Spring Boot', 'Node.js', 'Express'] },
       { name: 'Databases', items: ['MySQL', 'PostgreSQL', 'MongoDB'] },
       { name: 'Tools', items: ['Git', 'Postman', 'Figma', 'Jira', 'Linux'] },
-    ],
-    links: [
-      { label: 'View projects →', to: '/projects' },
-      { label: 'Get in touch →', to: '/contact' },
     ],
   },
   glance: {
