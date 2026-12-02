@@ -17,6 +17,7 @@
   --edge: #5E6584; /* 3.4:1 on --bg for map edges and arrowheads */
   --error: #F87171; /* 6.2:1+ on --bg, --surface and --panel */
   --warn: #F5B544; /* amber for 422 responses; 9.4:1+ on --panel */
+  --btn-border: var(--ink); /* outline buttons */
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --maxw: 1312px;
@@ -42,6 +43,7 @@
   --edge: #71717A; /* map arrows and connectors, 4.4:1+ */
   --error: #B91C1C; /* 5.9:1+ */
   --warn: #92400E; /* 6.4:1+ */
+  --btn-border: #D4D4D8; /* outline buttons; their labels identify them */
 }
 
 *,
@@ -1174,7 +1176,7 @@ ul.chips {
   font-family: inherit;
   font-size: 14px;
   border-radius: 8px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--btn-border);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -1449,7 +1451,6 @@ pre.json {
    turns the border accent. Primary buttons keep their accent fill and border. */
 :where(:root[data-theme='light']) .btn {
   border-width: 1px;
-  border-color: #D4D4D8;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 }
 :where(:root[data-theme='light']) .btn.primary {
