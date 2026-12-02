@@ -896,9 +896,11 @@ ul.chips {
     top: 2rem;
     align-self: start;
   }
-}
-.at-a-glance .quick-facts-row {
-  grid-template-columns: 72px minmax(0, 1fr);
+  /* The 300px sidebar is too narrow for a label column: stack each label above its value */
+  .at-a-glance .quick-facts-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
 }
 .at-a-glance-cv {
   justify-content: center;
@@ -1068,11 +1070,13 @@ ul.chips {
   font-size: 15px;
   line-height: 1.6;
 }
-.tl-deps {
-  font-size: 12px;
-  line-height: 18px;
-  letter-spacing: 0.02em;
-  color: var(--ink-3);
+/* One-line description under a project name */
+.tl-project-desc {
+  max-width: 70ch;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
 }
 /* Narrow screens: rail on the left edge, version tag above the title */
 @media (max-width: 639px) {

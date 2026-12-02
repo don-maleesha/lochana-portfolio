@@ -5,13 +5,13 @@ import { profile } from '../data/profile'
 
 /**
  * "At a glance" panel for /experience, styled like the case-study Quick facts.
- * Values come from their single sources: status from availability.ts, role/company/shipped
+ * Values come from their single sources: status from availability.ts, role/company/contributed-to count
  * from the current release in experience.ts, and the rest from profile.glance.
  */
 export default function AtAGlance() {
   const g = profile.glance
   const current = releases.find((r) => r.current)
-  const shipped = current?.projects?.length ?? 0
+  const contributed = current?.projects?.length ?? 0
 
   const rows: { label: string; value: ReactNode }[] = []
   if (availability.show) {
@@ -30,8 +30,9 @@ export default function AtAGlance() {
     rows.push({ label: g.labels.company, value: current.org })
   }
   rows.push({ label: g.labels.location, value: g.location })
-  rows.push({ label: g.labels.domain, value: g.domain })
-  if (shipped > 0) rows.push({ label: g.labels.shipped, value: `${shipped} ${shipped === 1 ? 'system' : 'systems'}` })
+  rows.push({ label: g.labels.focus, value: g.focus })
+  if (contributed > 0)
+    rows.push({ label: g.labels.contributed, value: `${contributed} ${contributed === 1 ? 'system' : 'systems'}` })
   rows.push({ label: g.labels.stack, value: g.stack.join(' · ') })
 
   return (

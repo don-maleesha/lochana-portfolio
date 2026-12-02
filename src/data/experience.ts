@@ -9,14 +9,15 @@
  * org       Employer or institution.
  * period    Date range or year.
  * summary   Work only: one line under the title.
- * projects  Work only: changelog sub-entries, each with 2–4 bullets and its deps (plain text, not pills).
+ * projects  Work only: changelog sub-entries. Each has a name, an optional "— context" after it,
+ *           an optional one-line description, and bullets.
  */
 
 export type ReleaseProject = {
   name: string
-  context: string
+  context?: string
+  description?: string
   bullets: string[]
-  deps: string[]
 }
 
 export type Release = {
@@ -37,7 +38,6 @@ export const experiencePage = {
   sections: { work: 'Work', education: 'Education' },
   currentLabel: 'CURRENT',
   changelogLabel: 'changelog',
-  depsLabel: 'deps:',
 }
 
 export const releases: Release[] = [
@@ -48,33 +48,30 @@ export const releases: Release[] = [
     title: 'Trainee – Software Engineer',
     org: 'Ones and Zeros Pvt Ltd',
     period: 'Nov 2025 – present',
-    summary: 'Full-stack development on government agriculture systems for Sri Lanka and Vanuatu.',
+    summary: 'Full-stack development on government agriculture systems for Sri Lanka and four Pacific island nations.',
     projects: [
       {
-        name: 'CROPIX',
-        context: 'Seed certification platform, Department of Agriculture, Sri Lanka',
+        name: 'CROPIX Seed Certification',
+        context: 'Department of Agriculture, Sri Lanka',
+        description: 'The national seed certification platform, covering the SCS and SPMDC modules.',
         bullets: [
           'Built and fixed features across the SCS and SPMDC modules in a Spring Boot + React codebase',
-          'Made multi-step registration forms with cascading dropdowns and auto-fill reliable',
-          'Moved S3 file access to on-demand presigned URLs instead of storing them',
-          'Wrote the user manual for the Seed Act Registration system',
+          'Attended training programmes on the system',
         ],
-        deps: ['Java', 'Spring Boot', 'MySQL', 'Flyway', 'React', 'MUI', 'AWS S3'],
       },
       {
         name: 'Digital Farmer Registry',
-        context: 'Ministry of Agriculture (MALFB), Vanuatu',
-        bullets: [
-          'Debugged and stabilised the bulk farmer import API',
-          'Produced user and developer guides',
-        ],
-        deps: ['[fill in]', 'MongoDB', 'Keycloak'],
+        description:
+          'National farmer registry for Tonga, the Cook Islands, the Solomon Islands and Vanuatu, with the FAO (UN). It connects farmers, field officers and ministries through secure registration, offline data collection and reporting.',
+        bullets: ['Built and fixed features', 'Took part in UAT sessions with users'],
       },
       {
-        name: 'GAP Certification Portal',
-        context: 'Cinnamon Development, Sri Lanka',
-        bullets: ['Built master data for fertilizers, pesticides, diseases and pests used in cinnamon cultivation'],
-        deps: ['[fill in]'],
+        name: 'CROPIX Agricultural Data API Gateway',
+        description: "The Department of Agriculture's official API gateway for national agricultural data.",
+        bullets: [
+          'Developed the Public and Registered API pages of the developer portal, with base URLs and documentation cards',
+          'Developed sample responses for the public open-data API documentation',
+        ],
       },
     ],
   },
