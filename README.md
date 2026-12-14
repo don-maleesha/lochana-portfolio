@@ -77,6 +77,15 @@ Pushing to `main` redeploys the site on Vercel. Run `npm run lint` and
 Without a key (or with the `PASTE_KEY_HERE` placeholder) the form sends nothing,
 shows its 500 state, and in development logs a warning in the browser console.
 
+## Page views
+
+[Vercel Web Analytics](https://vercel.com/docs/analytics) counts visitors and page views, without
+cookies. See them in the Vercel dashboard under the project's **Analytics** tab, where it also has
+to be enabled once. Nothing is recorded by `npm run dev`.
+
+To leave out your own visits, open the live site once with `?count=off` in each browser you use
+(`?count=on` undoes it). See `src/analytics.ts`.
+
 ## Medium articles (Recent writing on /about)
 
 `api/articles.ts` is a Vercel function at `/api/articles`. It fetches the Medium RSS

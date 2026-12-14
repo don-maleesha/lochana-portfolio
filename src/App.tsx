@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
+import { countViews } from './analytics'
 import { SeasonalBackground } from './components/Seasonal'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -35,6 +37,8 @@ export default function App() {
         <Route path="/accessibility" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Home />} />
       </Routes>
+      {/* Page views, in the Vercel dashboard. Cookieless; served from this site, so the CSP is unchanged */}
+      {countViews && <Analytics />}
     </MotionConfig>
   )
 }
