@@ -45,6 +45,7 @@ doesn't exist fails `npm run build`.
 | Downloadable CV | `public/cv.pdf`: the "Download CV" button appears only when this file exists at build time |
 | Header status line ("open to opportunities") and its on/off switch | `src/data/availability.ts` |
 | Services and data stores on the landing map | `src/data/system.ts` |
+| Seasonal background effects: dates and footer greetings. **Vesak and the Esala Perahera need a new line every year.** Preview with `?season=christmas`, `new-year`, `avurudu`, `vesak` or `perahera` | `src/data/seasons.ts`; drawings in `src/seasonal/effects.ts` |
 | Projects list and project case studies | `src/data/projects.ts` |
 | Experience page (work with project changelogs, and education, as a release timeline) | `src/data/experience.ts` |
 | Search and social preview text (meta description, `og:*`) | `index.html` — keep in sync with the home headline |

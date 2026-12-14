@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import DeployStrip from './DeployStrip'
 import ThemeToggle from './ThemeToggle'
+import { SeasonalGreeting } from './Seasonal'
 import { availability } from '../data/availability'
 import { profile } from '../data/profile'
 
@@ -60,6 +61,7 @@ export default function Shell({ crumb, topbar, children }: ShellProps) {
       </main>
       <footer className="site-footer">
         <p>© {new Date().getFullYear()} Lochana</p>
+        <SeasonalGreeting />
       </footer>
     </div>
   )
