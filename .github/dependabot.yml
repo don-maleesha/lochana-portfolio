@@ -9,6 +9,10 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    ignore:
+      # Keep the Node types on the major version in use; raise it by hand when Node itself is upgraded
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       # One PR a week for minor and patch bumps; major versions still get their own PR to review
       minor-and-patch:
