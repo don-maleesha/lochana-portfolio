@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
+import { SeasonalBackground } from './components/Seasonal'
 import Home from './pages/Home'
 import About from './pages/About'
 import Projects from './pages/Projects'
@@ -20,6 +21,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ScrollToTop />
+      <SeasonalBackground />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
