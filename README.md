@@ -44,6 +44,7 @@ doesn't exist fails `npm run build`.
 | Experience "at a glance" panel (location, domain, stack) | `src/data/profile.ts` (`glance`); role, company and shipped count come from `src/data/experience.ts` |
 | Downloadable CV | `public/cv.pdf`: the "Download CV" button appears only when this file exists at build time |
 | Header status line ("open to opportunities") and its on/off switch | `src/data/availability.ts` |
+| Search engines and AI tools: `robots.txt` (allows everything), plus `sitemap.xml` and `llms.txt`, both generated at build time from the pages list in `vite.config.ts`, the profile and every project in `src/data/projects.ts`. Addresses with a file extension that don't exist return a real 404 (see the rewrite in `vercel.json`) | `public/robots.txt`, `vite.config.ts` |
 | Services and data stores on the landing map | `src/data/system.ts` |
 | Seasonal background effects: dates and footer greetings. **Vesak and the Esala Perahera need a new line every year.** Preview with `?season=christmas`, `new-year`, `avurudu`, `vesak` or `perahera` | `src/data/seasons.ts`; drawings in `src/seasonal/effects.ts` |
 | Projects list and project case studies | `src/data/projects.ts` |
