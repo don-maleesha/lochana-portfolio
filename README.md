@@ -50,6 +50,7 @@ doesn't exist fails `npm run build`.
 | Projects list and project case studies | `src/data/projects.ts` |
 | Experience page (work with project changelogs, and education, as a release timeline) | `src/data/experience.ts` |
 | Search and social preview text (meta description, `og:*`) | `index.html` — keep in sync with the home headline |
+| Link preview image (`public/og-image.png`, 1200×630) shown when the site is shared | Edit `scripts/og-image.html`, then run `node scripts/og-image.mjs` (needs `playwright-core` and a Chromium-based browser; set `BROWSER` to its path) |
 | Contact page copy, response messages and endpoint links (GitHub, LinkedIn, email) | `src/data/contact.ts` |
 | "Recent writing" on the About page (heading, how many posts, Medium profile link) | `src/data/writing.ts` |
 | Colours for the dark and light themes | `src/styles.css`: the `:root` tokens (dark) and `:root[data-theme='light']`. The header switch offers System (the default: follows the OS, live), Light and Dark; a Light or Dark choice is saved and pins the theme; logic in `src/theme.ts`, mirrored by `public/theme-init.js`, which `index.html` loads before first paint |
